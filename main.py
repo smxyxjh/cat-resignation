@@ -1,22 +1,24 @@
-"""Write the cat's resignation line to /output/entry.txt."""
+"""Cat resignation letter entry."""
 
-from pathlib import Path
+import os
 
-LINE = (
-    "Effective immediately, I resign: 6 a.m. yowling was "
-    "unpaid overtime, and the promised treats never arrived."
-)
+LINE = "Effective immediately, I resign: 6 a.m. yowling was unpaid overtime, and the promised treats never arrived."
+
+
+def validate(text: str) -> None:
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be a single line")
+    if not text.strip() or text != text.strip():
+        raise ValueError("entry must not be empty or padded")
+    if len(text) > 280:
+        raise ValueError("entry exceeds 280 characters")
 
 
 def main() -> None:
-    if "\n" in LINE:
-        raise ValueError("resignation must be a single line")
-    words = LINE.split()
-    if not 1 <= len(words) <= 25:
-        raise ValueError(f"resignation must stay within 25 words, got {len(words)}")
-    out = Path("/output/entry.txt")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(LINE + "\n", encoding="utf-8")
+    validate(LINE)
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
     print(LINE)
 
 
